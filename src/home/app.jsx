@@ -13,6 +13,9 @@ import tg from "../assets/tg.png";
 import tw from "../assets/twitter-x-logo-black-square-rounded-20852.png";
 import { TypeAnimation } from "react-type-animation";
 
+const ENV = window.__ENV || {};
+const title = ENV.TITLE;
+const x = ENV.X;
 export const App = () => {
   const [getInfo, setGetInfo] = useState(false);
   const [activeCoin, setActiveCoin] = useState(null);
@@ -57,7 +60,7 @@ export const App = () => {
   return (
     <div className="w100 df fdc aic jcc gap-20 contents">
       <h1 className="text_3d cp pd-tittle">
-        <span>Chamber of Destiny HODL</span>
+        <span>{title}</span>
       </h1>
       <div className="text">
         <h1 className="A">Welcome to our crypto prophecy website</h1>
@@ -139,7 +142,12 @@ export const App = () => {
           <img src={tg} alt="tg" />
           Telegram
         </ShineButton>
-        <ShineButton type="tw">
+        <ShineButton
+          type="tw"
+          onClick={() => {
+            window.open(x, "_blank", "noopener,noreferrer");
+          }}
+        >
           <img src={tw} alt="tw" />
           Twitter
         </ShineButton>
